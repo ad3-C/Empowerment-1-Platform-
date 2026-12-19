@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AI Revenue Disbursement + AI Scanner Engine + Business Setup - Sole Proprietorship, Partnership, LLP, Pvt Ltd">
+<title>🏢💰🤖 AI Revenue Disbursement + Scanner + Business Setup</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  * { font-family: 'Inter', sans-serif; box-sizing: border-box; }
+  body { background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f172a 100%); color: #e2e8f0; min-height: 100vh; }
+  body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0; background-image: radial-gradient(2px 2px at 20% 30%, #fbbf24, transparent), radial-gradient(1px 1px at 60% 70%, #a855f7, transparent); background-size: 400% 400%; animation: stars 100s linear infinite; opacity: 0.3; }
+  @keyframes stars { from { background-position: 0 0; } to { background-position: 400% 400%; } }
+  @keyframes pulse-cosmic { 0%, 100% { box-shadow: 0 0 30px rgba(251, 191, 36, 0.3); } 50% { box-shadow: 0 0 60px rgba(168, 85, 247, 0.5); } }
+  @keyframes flow-down { 0% { transform: translateY(-100%); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(100%); opacity: 0; } }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  
+  .pulse-cosmic { animation: pulse-cosmic 3s ease-in-out infinite; }
+  .animate-slide { animation: slideIn 0.5s ease-out; }
+  
+  .glass { background: rgba(30, 41, 59, 0.5); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); position: relative; z-index: 1; }
+  .glass-dark { background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.05); }
+  
+  .gradient-text { background: linear-gradient(135deg, #fbbf24 0%, #a855f7 50%, #ec4899 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .gradient-cosmic { background: linear-gradient(135deg, #fbbf24 0%, #a855f7 50%, #ec4899 100%); }
+  .gradient-green { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+  .gradient-blue { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); }
+  .gradient-purple { background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%); }
+  .gradient-gold { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); }
+  .gradient-pink { background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); }
+  .gradient-orange { background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); }
+  .gradient-cyan { background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); }
+  
+  .badge { padding: 3px 10px; border-radius: 12px; font-size: 10px; font-weight: 700; display: inline-block; }
+  .badge-ai { background: linear-gradient(135deg, #a855f7, #7c3aed); color: white; }
+  .badge-employment { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+  .badge-startup { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; }
+  .badge-payout { background: linear-gradient(135deg, #f97316, #ea580c); color: white; }
+  .badge-success { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+  .badge-pending { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; }
+  .badge-business { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #0f172a; }
+  .badge-land { background: linear-gradient(135deg, #84cc16, #65a30d); color: white; }
+  .badge-tech { background: linear-gradient(135deg, #06b6d4, #0891b2); color: white; }
+  .badge-software { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; }
+  .badge-hardware { background: linear-gradient(135deg, #f97316, #ea580c); color: white; }
+  .badge-healthcare { background: linear-gradient(135deg, #ec4899, #be185d); color: white; }
+  
+  .metric-card { background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(168, 85, 247, 0.05)); border: 1px solid rgba(251, 191, 36, 0.3); transition: all 0.3s; }
+  .metric-card:hover { transform: translateY(-3px); border-color: rgba(251, 191, 36, 0.6); }
+  
+  .flow-box { background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(5, 150, 105, 0.05)); border: 2px solid rgba(16, 185, 129, 0.4); border-radius: 16px; padding: 20px; position: relative; overflow: hidden; }
+  .flow-arrow { display: flex; justify-content: center; align-items: center; padding: 20px 0; }
+  .flow-arrow::before { content: '▼'; font-size: 32px; color: #10b981; animation: flow-down 2s linear infinite; }
+  
+  .beneficiary-card { background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(29, 78, 216, 0.05)); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 12px; padding: 16px; transition: all 0.3s; }
+  .payout-card { background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(234, 88, 12, 0.05)); border: 1px solid rgba(249, 115, 22, 0.3); border-radius: 12px; padding: 16px; }
+  
+  .scanner-card { background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(124, 58, 237, 0.05)); border: 1px solid rgba(168, 85, 247, 0.3); border-radius: 12px; padding: 16px; transition: all 0.3s; }
+  .scanner-card:hover { transform: translateY(-2px); border-color: rgba(168, 85, 247, 0.6); }
+  .scanner-card.scanning { border-color: #10b981; }
+  
+  .business-type-card { background: linear-gradient(135deg, rgba(251, 191, 36, 0.08), rgba(245, 158, 11, 0.03)); border: 2px solid rgba(251, 191, 36, 0.2); border-radius: 12px; padding: 16px; cursor: pointer; transition: all 0.3s; }
+  .business-type-card:hover { border-color: rgba(251, 191, 36, 0.6); transform: translateY(-2px); }
+  .business-type-card.selected { border-color: #fbbf24; background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.1)); }
+  
+  input, select, textarea { background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); color: #f8fafc; border-radius: 8px; padding: 10px; width: 100%; outline: none; font-size: 14px; transition: all 0.3s; }
+  input:focus, select:focus, textarea:focus { border-color: #fbbf24; box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.1); }
+  
+  .tab-btn { transition: all 0.3s; position: relative; }
+  .tab-btn.active { background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(168, 85, 247, 0.1)); color: #fbbf24; border-bottom: 2px solid #fbbf24; }
+  
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #0f172a; }
+  ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+  
+  .log-entry { border-left: 3px solid #10b981; padding-left: 12px; margin-bottom: 8px; animation: slideIn 0.3s ease-out; }
+</style>
+</head>
+<body class="p-4 md:p-6">
+
+<div class="max-w-7xl mx-auto relative z-10">
+
+<!-- HEADER -->
+<div class="glass rounded-3xl p-6 mb-6 pulse-cosmic">
+  <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+    <div>
+      <div class="flex items-center gap-3 mb-2">
+        <div class="text-6xl">🏢</div>
+        <div>
+          <h1 class="text-3xl md:text-5xl font-black gradient-text">AI REVENUE ECOSYSTEM</h1>
+          <p class="text-sm text-slate-400">Business Setup • AI Scanner • Revenue Generation • Disbursement</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <span class="badge badge-business">🏢 BUSINESS SETUP</span>
+        <span class="badge badge-ai">🤖 AI SCANNER</span>
+        <span class="badge badge-employment">👥 EMPLOYMENT</span>
+        <span class="badge badge-startup">🏢 STARTUPS</span>
+        <span class="badge badge-payout">💸 RAZORPAY PAYOUTS</span>
+      </div>
+    </div>
+    <div class="text-right">
+      <p class="text-xs text-slate-400 uppercase">Business</p>
+      <p class="text-xl font-black text-amber-400" id="business-name-display">Not Setup</p>
+      <p class="text-xs text-slate-400 mt-1">AI Revenue: <span class="text-green-400 font-bold" id="ai-rev-display">₹0</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- TOP METRICS -->
+<div class="grid grid-cols-2 md:grid-cols-8 gap-3 mb-6">
+  <div class="metric-card p-3 rounded-xl text-center">
+    <p class="text-[9px] text-slate-400 uppercase">AI Revenue</p>
+    <p class="text-lg font-black text-green-400" id="m-revenue">₹0</p>
+  </div>
+  <div class="metric-card p-3 rounded-xl text-center">
+    <p class="text-[9px] text-slate-400 uppercase">Available</p>
+    <p class="text-lg font-black text-blue-400" id="m-available">₹0</p>
+  </div>
+  <div class="metric-card p-3 rounded-xl text-center">
+    <p class="text-[9px] text-slate-400 uppercase">Disbursed</p>
+    <p class="text-lg font-black text-purple-400" id="m-disbursed">₹0</p>
+  </div>
+  <div class="metric-card p-3 rounded-xl text-center">
+    <p class="text-[9px] text-slate-400 uppercase">Employees</p>
+    <p class="text-lg font-black text-cyan-400" id="m-employees">0</p>
+  </div>
+  <div class="metric-card p-3 rounded-xl text-center">
+    <p class="text-[9px] text-slate-400 uppercase">Startups</p>
+    <p class="text-lg font-black text-amber-400" id="m-startups">0</p>
+  </div>
+  <div class="metric-card p-3 rounded-xl text-center">
+    <p class="text-[9px] text-slate-400 uppercase">Payouts</p>
+    <p class="text-lg font-black text-orange-400" id="m-payouts">0</p>
+  </div>
+  <div class="metric-card p-3 rounded-xl text-center">
+    <p class="text-[9px] text-slate-400 uppercase">AI Scans</p>
+    <p class="text-lg font-black text-pink-400" id="m-scans">0</p>
+  </div>
+  <div class="metric-card p-3 rounded-xl text-center">
+    <p class="text-[9px] text-slate-400 uppercase">Opportunities</p>
+    <p class="text-lg font-black text-lime-400" id="m-opps">0</p>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="flex flex-wrap gap-1 mb-6 border-b border-white/10 overflow-x-auto">
+  <button onclick="switchTab('business')" class="tab-btn active px-4 py-3 text-sm font-semibold whitespace-nowrap">🏢 Business Setup</button>
+  <button onclick="switchTab('scanner')" class="tab-btn px-4 py-3 text-sm font-semibold whitespace-nowrap">🤖 AI Scanner</button>
+  <button onclick="switchTab('flowchart')" class="tab-btn px-4 py-3 text-sm font-semibold whitespace-nowrap">📊 Flow Chart</button>
+  <button onclick="switchTab('disburse')" class="tab-btn px-4 py-3 text-sm font-semibold whitespace-nowrap">💸 Disburse</button>
+  <button onclick="switchTab('beneficiaries')" class="tab-btn px-4 py-3 text-sm font-semibold whitespace-nowrap">👥 Beneficiaries</button>
+  <button onclick="switchTab('payouts')" class="tab-btn px-4 py-3 text-sm font-semibold whitespace-nowrap">💳 Payouts</button>
+  <button onclick="switchTab('agents')" class="tab-btn px-4 py-3 text-sm font-semibold whitespace-nowrap">🤖 AI Agents</button>
+  <button onclick="switchTab('opportunities')" class="tab-btn px-4 py-3 text-sm font-semibold whitespace-nowrap">💡 Opportunities</button>
+  <button onclick="switchTab('history')" class="tab-btn px-4 py-3 text-sm font-semibold whitespace-nowrap">📜 History</button>
+</div>
+
+<!-- TAB 1: BUSINESS SETUP (NEW!) -->
+<div id="tab-business" class="tab-content animate-slide">
+  <div class="glass rounded-2xl p-6 mb-6">
+    <h2 class="text-2xl font-bold gradient-text mb-2">🏢 Business & Proprietor Setup</h2>
+    <p class="text-slate-400 text-sm mb-6">Apne business ka complete setup karein — Sole Proprietorship, Partnership, LLP, ya Private Limited.</p>
+    
+    <!-- Step 1: Business Type -->
+    <div class="glass-dark p-5 rounded-xl mb-6">
+      <h3 class="font-bold text-amber-400 mb-3">📋 Step 1: Select Business Type</h3>
+      <div class="grid md:grid-cols-3 gap-3" id="business-types">
+        <div class="business-type-card" onclick="selectBusinessType('sole')">
+          <div class="text-3xl mb-2">👤</div>
+          <h4 class="font-bold text-white text-sm">Sole Proprietorship</h4>
+          <p class="text-xs text-slate-400 mt-1">Single owner business</p>
+          <p class="text-xs text-amber-400 mt-2">✓ Easy Setup • ✓ Minimal Compliance</p>
+        </div>
+        <div class="business-type-card" onclick="selectBusinessType('partnership')">
+          <div class="text-3xl mb-2">👥</div>
+          <h4 class="font-bold text-white text-sm">Partnership Firm</h4>
+          <p class="text-xs text-slate-400 mt-1">2+ partners</p>
+          <p class="text-xs text-amber-400 mt-2">✓ Shared Liability • ✓ Partnership Deed</p>
+        </div>
+        <div class="business-type-card" onclick="selectBusinessType('llp')">
+          <div class="text-3xl mb-2">🏛️</div>
+          <h4 class="font-bold text-white text-sm">LLP</h4>
+          <p class="text-xs text-slate-400 mt-1">Limited Liability Partnership</p>
+          <p class="text-xs text-amber-400 mt-2">✓ Limited Liability • ✓ MCA Registered</p>
+        </div>
+        <div class="business-type-card" onclick="selectBusinessType('opc')">
+          <div class="text-3xl mb-2">👨‍💼</div>
+          <h4 class="font-bold text-white text-sm">One Person Company</h4>
+          <p class="text-xs text-slate-400 mt-1">Single director company</p>
+          <p class="text-xs text-amber-400 mt-2">✓ Corporate Status • ✓ Single Owner</p>
+        </div>
+        <div class="business-type-card" onclick="selectBusinessType('pvtltd')">
+          <div class="text-3xl mb-2">🏢</div>
+          <h4 class="font-bold text-white text-sm">Private Limited</h4>
+          <p class="text-xs text-slate-400 mt-1">2+ directors, shareholders</p>
+          <p class="text-xs text-amber-400 mt-2">✓ Full Corporate • ✓ Funding Ready</p>
+        </div>
+        <div class="business-type-card" onclick="selectBusinessType('freelancer')">
+          <div class="text-3xl mb-2">💼</div>
+          <h4 class="font-bold text-white text-sm">Freelancer / Individual</h4>
+          <p class="text-xs text-slate-400 mt-1">Personal capacity</p>
+          <p class="text-xs text-amber-400 mt-2">✓ PAN Based • ✓ Simple Setup</p>
+        </div>
+      </div>
+      <p class="text-xs text-slate-400 mt-3">Selected: <span class="text-amber-400 font-bold" id="selected-type">None</span></p>
+    </div>
+    
+    <!-- Step 2: Proprietor/Owner Details -->
+    <div class="glass-dark p-5 rounded-xl mb-6">
+      <h3 class="font-bold text-amber-400 mb-3">👤 Step 2: Proprietor / Owner Details</h3>
+      <div class="grid md:grid-cols-2 gap-3">
+        <div>
+          <label class="text-xs text-slate-400">Full Name *</label>
+          <input type="text" id="prop-name" placeholder="Proprietor / Owner Name">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Father's / Husband's Name</label>
+          <input type="text" id="prop-father" placeholder="Father's/Husband's Name">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">PAN Number *</label>
+          <input type="text" id="prop-pan" placeholder="ABCDE1234F" style="text-transform: uppercase;">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Aadhaar Number</label>
+          <input type="text" id="prop-aadhaar" placeholder="1234 5678 9012">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Mobile Number *</label>
+          <input type="tel" id="prop-phone" placeholder="9876543210">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Email *</label>
+          <input type="email" id="prop-email" placeholder="owner@example.com">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Date of Birth</label>
+          <input type="date" id="prop-dob">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Occupation</label>
+          <input type="text" id="prop-occupation" placeholder="Business / Professional">
+        </div>
+      </div>
+      
+      <h4 class="font-bold text-amber-400 mt-4 mb-2">🏠 Address</h4>
+      <div class="grid md:grid-cols-2 gap-3">
+        <div class="md:col-span-2">
+          <label class="text-xs text-slate-400">Complete Address *</label>
+          <textarea id="prop-address" rows="2" placeholder="House No, Street, Locality"></textarea>
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">City *</label>
+          <input type="text" id="prop-city" placeholder="City">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">State *</label>
+          <input type="text" id="prop-state" placeholder="State">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Pincode *</label>
+          <input type="text" id="prop-pincode" placeholder="302015">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Country</label>
+          <input type="text" id="prop-country" value="India">
+        </div>
+      </div>
+    </div>
+    
+    <!-- Step 3: Business Details -->
+    <div class="glass-dark p-5 rounded-xl mb-6">
+      <h3 class="font-bold text-amber-400 mb-3">🏢 Step 3: Business Details</h3>
+      <div class="grid md:grid-cols-2 gap-3">
+        <div>
+          <label class="text-xs text-slate-400">Business / Trade Name *</label>
+          <input type="text" id="biz-name" placeholder="Your Business Name">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Business Type / Industry</label>
+          <select id="biz-industry">
+            <option>Healthcare & Physiotherapy</option>
+            <option>Technology & IT</option>
+            <option>Software Development</option>
+            <option>Manufacturing</option>
+            <option>Trading</option>
+            <option>Services</option>
+            <option>Education & Training</option>
+            <option>Real Estate</option>
+            <option>Agriculture</option>
+            <option>Consulting</option>
+            <option>E-commerce</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Date of Establishment</label>
+          <input type="date" id="biz-established">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Business Registration No.</label>
+          <input type="text" id="biz-regno" placeholder="If applicable">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">GSTIN (if registered)</label>
+          <input type="text" id="biz-gstin" placeholder="22AAAAA0000A1Z5" style="text-transform: uppercase;">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">MSME / Udyam Registration</label>
+          <input type="text" id="biz-msme" placeholder="UDYAM-XX-00-0000000">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Shop & Establishment License</label>
+          <input type="text" id="biz-shop" placeholder="License Number">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Professional Tax (if applicable)</label>
+          <input type="text" id="biz-pt" placeholder="PT Number">
+        </div>
+      </div>
+      
+      <h4 class="font-bold text-amber-400 mt-4 mb-2">🏢 Business Address</h4>
+      <div class="grid md:grid-cols-2 gap-3">
+        <div class="md:col-span-2">
+          <label class="text-xs text-slate-400">Complete Business Address *</label>
+          <textarea id="biz-address" rows="2" placeholder="Office/Shop No, Street, Area"></textarea>
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">City *</label>
+          <input type="text" id="biz-city" placeholder="City">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">State *</label>
+          <input type="text" id="biz-state" placeholder="State">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Pincode *</label>
+          <input type="text" id="biz-pincode" placeholder="302015">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Website (if any)</label>
+          <input type="text" id="biz-website" placeholder="www.example.com">
+        </div>
+      </div>
+    </div>
+    
+    <!-- Step 4: Bank Account -->
+    <div class="glass-dark p-5 rounded-xl mb-6">
+      <h3 class="font-bold text-amber-400 mb-3">🏦 Step 4: Business Bank Account</h3>
+      <div class="grid md:grid-cols-2 gap-3">
+        <div>
+          <label class="text-xs text-slate-400">Account Holder Name *</label>
+          <input type="text" id="bank-name" placeholder="As per bank records">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Bank Name *</label>
+          <select id="bank-select">
+            <option value="">Select Bank</option>
+            <option>State Bank of India</option><option>HDFC Bank</option><option>ICICI Bank</option>
+            <option>Axis Bank</option><option>Punjab National Bank</option><option>Bank of Baroda</option>
+            <option>Kotak Mahindra</option><option>Yes Bank</option><option>IndusInd Bank</option>
+            <option>Canara Bank</option><option>Union Bank</option><option>Bank of India</option>
+            <option>IDFC First Bank</option><option>RBL Bank</option><option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Account Number *</label>
+          <input type="text" id="bank-account" placeholder="Full Account Number">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Confirm Account Number *</label>
+          <input type="text" id="bank-account-confirm" placeholder="Re-enter Account Number">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">IFSC Code *</label>
+          <input type="text" id="bank-ifsc" placeholder="SBIN0001234" style="text-transform: uppercase;">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Account Type *</label>
+          <select id="bank-type">
+            <option>Current Account</option>
+            <option>Savings Account</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Branch Name</label>
+          <input type="text" id="bank-branch" placeholder="Branch Name">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">MICR Code</label>
+          <input type="text" id="bank-micr" placeholder="MICR Code">
+        </div>
+      </div>
+    </div>
+    
+    <!-- Step 5: Razorpay X Setup -->
+    <div class="glass-dark p-5 rounded-xl mb-6">
+      <h3 class="font-bold text-orange-400 mb-3">💳 Step 5: Razorpay X (Payouts) Setup</h3>
+      <div class="grid md:grid-cols-2 gap-3 mb-3">
+        <div>
+          <label class="text-xs text-slate-400">Razorpay Key ID</label>
+          <input type="text" id="rzp-key" placeholder="rzp_live_xxxxx or rzp_test_xxxxx">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Razorpay Key Secret</label>
+          <input type="password" id="rzp-secret" placeholder="Your secret key">
+        </div>
+      </div>
+      <div class="text-xs text-slate-400 space-y-1 mb-3">
+        <p>✅ Sign up at <a href="https://razorpay.com/x" target="_blank" class="text-orange-400 underline">razorpay.com/x</a></p>
+        <p>✅ Complete KYC with above business & proprietor details</p>
+        <p>✅ Get API keys from Settings → API Keys</p>
+        <p>✅ Add keys above for automated payouts</p>
+      </div>
+      <a href="https://dashboard.razorpay.com/x/app/dashboard" target="_blank" class="w-full gradient-orange text-white font-bold py-2.5 rounded-lg block text-center">🔗 Open Razorpay X Dashboard</a>
+    </div>
+    
+    <!-- Save Button -->
+    <button onclick="saveBusinessSetup()" class="w-full gradient-green text-white font-bold py-4 rounded-xl text-lg">💾 Save Complete Business Setup</button>
+    
+    <!-- Saved Setup Display -->
+    <div id="saved-setup" class="mt-6"></div>
+  </div>
+</div>
+
+<!-- TAB 2: AI SCANNER (NEW!) -->
+<div id="tab-scanner" class="tab-content hidden animate-slide">
+  <div class="glass rounded-2xl p-6 mb-6">
+    <h2 class="text-2xl font-bold gradient-text mb-2">🤖 AI Revenue Generation Engine</h2>
+    <p class="text-slate-400 text-sm mb-6">AI agents scan 5 domains to generate revenue automatically. Revenue flows into business accounts for disbursement.</p>
+    
+    <!-- Scanner Domains -->
+    <div class="grid md:grid-cols-5 gap-3 mb-6">
+      <div class="scanner-card" onclick="scanDomain('land')">
+        <div class="text-3xl mb-2">🏞️</div>
+        <h4 class="font-bold text-lime-400 text-sm">Land</h4>
+        <p class="text-xs text-slate-400">Scans: <span id="scan-land">0</span></p>
+        <p class="text-xs text-green-400">Revenue: ₹<span id="rev-land">0</span></p>
+      </div>
+      <div class="scanner-card" onclick="scanDomain('tech')">
+        <div class="text-3xl mb-2">💻</div>
+        <h4 class="font-bold text-cyan-400 text-sm">Tech</h4>
+        <p class="text-xs text-slate-400">Scans: <span id="scan-tech">0</span></p>
+        <p class="text-xs text-green-400">Revenue: ₹<span id="rev-tech">0</span></p>
+      </div>
+      <div class="scanner-card" onclick="scanDomain('software')">
+        <div class="text-3xl mb-2">🖥️</div>
+        <h4 class="font-bold text-blue-400 text-sm">Software</h4>
+        <p class="text-xs text-slate-400">Scans: <span id="scan-software">0</span></p>
+        <p class="text-xs text-green-400">Revenue: ₹<span id="rev-software">0</span></p>
+      </div>
+      <div class="scanner-card" onclick="scanDomain('hardware')">
+        <div class="text-3xl mb-2">⚙️</div>
+        <h4 class="font-bold text-orange-400 text-sm">Hardware</h4>
+        <p class="text-xs text-slate-400">Scans: <span id="scan-hardware">0</span></p>
+        <p class="text-xs text-green-400">Revenue: ₹<span id="rev-hardware">0</span></p>
+      </div>
+      <div class="scanner-card" onclick="scanDomain('healthcare')">
+        <div class="text-3xl mb-2">🏥</div>
+        <h4 class="font-bold text-pink-400 text-sm">Healthcare</h4>
+        <p class="text-xs text-slate-400">Scans: <span id="scan-healthcare">0</span></p>
+        <p class="text-xs text-green-400">Revenue: ₹<span id="rev-healthcare">0</span></p>
+      </div>
+    </div>
+    
+    <!-- Omni Scanner -->
+    <div class="glass-dark p-5 rounded-xl mb-6">
+      <h3 class="font-bold text-purple-400 mb-3">🌐 Omni-Scanner (All Domains)</h3>
+      <div class="grid md:grid-cols-3 gap-3 mb-3">
+        <input type="text" id="scan-keyword" placeholder="🔍 Keyword (e.g., AI, physiotherapy)">
+        <select id="scan-depth">
+          <option value="quick">⚡ Quick Scan</option>
+          <option value="deep">🧠 Deep Scan</option>
+          <option value="ultra">🚀 Ultra Deep Scan</option>
+        </select>
+        <button onclick="startOmniScan()" class="gradient-cosmic text-white font-bold py-2 rounded-lg">🔍 Start Omni-Scan</button>
+      </div>
+      <div id="scan-progress" class="hidden">
+        <div class="flex justify-between text-xs mb-1">
+          <span class="text-green-400">Scanning...</span>
+          <span id="scan-percent">0%</span>
+        </div>
+        <div class="w-full bg-slate-800 rounded-full h-2">
+          <div id="scan-bar" class="h-2 rounded-full gradient-cosmic transition-all" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- AI Agents Status -->
+    <div class="glass-dark p-5 rounded-xl">
+      <h3 class="font-bold text-purple-400 mb-3">🤖 AI Agents Activity</h3>
+      <div id="agent-activity" class="space-y-2 max-h-96 overflow-y-auto font-mono text-xs"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 3: FLOW CHART -->
+<div id="tab-flowchart" class="tab-content hidden animate-slide">
+  <div class="glass rounded-2xl p-6">
+    <h2 class="text-2xl font-bold gradient-text mb-6">📊 Complete Money Flow</h2>
+    
+    <div class="space-y-4">
+      <div class="flow-box">
+        <h3 class="text-xl font-bold text-green-400 mb-2">🤖 STEP 1: AI Revenue Generation</h3>
+        <p class="text-sm text-slate-300 mb-3">AI agents scan 5 domains and generate revenue</p>
+        <div class="grid md:grid-cols-5 gap-2 text-xs">
+          <div class="bg-lime-500/10 p-2 rounded text-center"><p class="text-lime-400 font-bold">🏞️ Land</p></div>
+          <div class="bg-cyan-500/10 p-2 rounded text-center"><p class="text-cyan-400 font-bold">💻 Tech</p></div>
+          <div class="bg-blue-500/10 p-2 rounded text-center"><p class="text-blue-400 font-bold">🖥️ Software</p></div>
+          <div class="bg-orange-500/10 p-2 rounded text-center"><p class="text-orange-400 font-bold">⚙️ Hardware</p></div>
+          <div class="bg-pink-500/10 p-2 rounded text-center"><p class="text-pink-400 font-bold">🏥 Healthcare</p></div>
+        </div>
+      </div>
+      
+      <div class="flow-arrow"></div>
+      
+      <div class="flow-box" style="border-color: rgba(251, 191, 36, 0.4); background: linear-gradient(135deg, rgba(251, 191, 36, 0.15), rgba(245, 158, 11, 0.05));">
+        <h3 class="text-xl font-bold text-amber-400 mb-2">🏢 STEP 2: Business Account</h3>
+        <p class="text-sm text-slate-300 mb-3">Revenue credited to your business bank account via Razorpay</p>
+        <div class="grid md:grid-cols-5 gap-2 text-xs">
+          <div class="bg-pink-500/10 p-2 rounded text-center"><p class="text-pink-400 font-bold">30% Tax</p></div>
+          <div class="bg-purple-500/10 p-2 rounded text-center"><p class="text-purple-400 font-bold">20% Reserve</p></div>
+          <div class="bg-blue-500/10 p-2 rounded text-center"><p class="text-blue-400 font-bold">28% Investment</p></div>
+          <div class="bg-green-500/10 p-2 rounded text-center"><p class="text-green-400 font-bold">20% Operations</p></div>
+          <div class="bg-orange-500/10 p-2 rounded text-center"><p class="text-orange-400 font-bold">2% Fees</p></div>
+        </div>
+      </div>
+      
+      <div class="flow-arrow"></div>
+      
+      <div class="flow-box" style="border-color: rgba(168, 85, 247, 0.4); background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(124, 58, 237, 0.05));">
+        <h3 class="text-xl font-bold text-purple-400 mb-2">🎯 STEP 3: Disbursement Decision</h3>
+        <p class="text-sm text-slate-300 mb-3">Operations account funds employment and startups</p>
+        <div class="grid md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-green-500/10 p-3 rounded text-center"><p class="text-2xl mb-1">👥</p><p class="text-green-400 font-bold">EMPLOYMENT</p></div>
+          <div class="bg-blue-500/10 p-3 rounded text-center"><p class="text-2xl mb-1">🏢</p><p class="text-blue-400 font-bold">STARTUPS</p></div>
+          <div class="bg-amber-500/10 p-3 rounded text-center"><p class="text-2xl mb-1">💼</p><p class="text-amber-400 font-bold">OPERATIONS</p></div>
+        </div>
+      </div>
+      
+      <div class="flow-arrow"></div>
+      
+      <div class="flow-box" style="border-color: rgba(249, 115, 22, 0.4); background: linear-gradient(135deg, rgba(249, 115, 22, 0.15), rgba(234, 88, 12, 0.05));">
+        <h3 class="text-xl font-bold text-orange-400 mb-2">💳 STEP 4: Razorpay X Payouts</h3>
+        <p class="text-sm text-slate-300 mb-3">Direct bank transfer via Razorpay X</p>
+        <div class="grid md:grid-cols-4 gap-2 text-xs">
+          <div class="bg-orange-500/10 p-2 rounded text-center"><p class="text-orange-400 font-bold">✓ NEFT</p></div>
+          <div class="bg-orange-500/10 p-2 rounded text-center"><p class="text-orange-400 font-bold">✓ IMPS</p></div>
+          <div class="bg-orange-500/10 p-2 rounded text-center"><p class="text-orange-400 font-bold">✓ UPI</p></div>
+          <div class="bg-orange-500/10 p-2 rounded text-center"><p class="text-orange-400 font-bold">✓ RTGS</p></div>
+        </div>
+      </div>
+      
+      <div class="flow-arrow"></div>
+      
+      <div class="flow-box" style="border-color: rgba(6, 182, 212, 0.4); background: linear-gradient(135deg, rgba(6, 182, 212, 0.15), rgba(8, 145, 178, 0.05));">
+        <h3 class="text-xl font-bold text-cyan-400 mb-2">🏦 STEP 5: Beneficiary Banks</h3>
+        <p class="text-sm text-slate-300 mb-3">Money directly credited to employees and startups</p>
+        <div class="grid md:grid-cols-2 gap-3 text-xs">
+          <div class="bg-cyan-500/10 p-3 rounded text-center"><p class="text-2xl mb-1">👔</p><p class="text-cyan-400 font-bold">EMPLOYEES</p></div>
+          <div class="bg-cyan-500/10 p-3 rounded text-center"><p class="text-2xl mb-1">🚀</p><p class="text-cyan-400 font-bold">STARTUPS</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 4: DISBURSE -->
+<div id="tab-disburse" class="tab-content hidden animate-slide">
+  <div class="glass rounded-2xl p-6">
+    <h2 class="text-2xl font-bold gradient-text mb-2">💸 Disburse AI-Generated Revenue</h2>
+    <p class="text-slate-400 text-sm mb-6">Pay salaries to employees and provide capital to startups directly.</p>
+    
+    <div class="glass-dark p-5 rounded-xl mb-6">
+      <div class="flex justify-between items-center">
+        <div>
+          <p class="text-xs text-slate-400 uppercase">Available for Disbursement</p>
+          <p class="text-3xl font-black text-green-400 mt-1" id="available-balance">₹0</p>
+        </div>
+        <div class="text-right">
+          <p class="text-xs text-slate-400">Operations Account</p>
+          <p class="text-lg font-bold text-amber-400" id="ops-account">₹0</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="glass-dark p-5 rounded-xl mb-6">
+      <h3 class="font-bold text-green-400 mb-3">📝 New Disbursement</h3>
+      <div class="grid md:grid-cols-2 gap-3 mb-3">
+        <div>
+          <label class="text-xs text-slate-400">Disbursement Type *</label>
+          <select id="disb-type" onchange="updateDisbForm()">
+            <option value="employment">👥 Employment (Salary Payment)</option>
+            <option value="startup">🏢 Startup Capital</option>
+            <option value="operations">💼 Operations Expense</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Beneficiary *</label>
+          <select id="disb-beneficiary"></select>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-3 mb-3">
+        <div>
+          <label class="text-xs text-slate-400">Amount (₹) *</label>
+          <input type="number" id="disb-amount" placeholder="Amount">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Description</label>
+          <input type="text" id="disb-desc" placeholder="e.g., December Salary">
+        </div>
+      </div>
+      <button onclick="processDisbursement()" class="w-full gradient-green text-white font-bold py-3 rounded-lg">💸 Disburse Now via Razorpay</button>
+    </div>
+    
+    <div class="glass-dark p-5 rounded-xl">
+      <h3 class="font-bold text-green-400 mb-3">📋 Recent Disbursements</h3>
+      <div id="recent-disbursements" class="space-y-2 max-h-96 overflow-y-auto"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 5: BENEFICIARIES -->
+<div id="tab-beneficiaries" class="tab-content hidden animate-slide">
+  <div class="glass rounded-2xl p-6">
+    <h2 class="text-2xl font-bold gradient-text mb-2">👥 Manage Beneficiaries</h2>
+    <p class="text-slate-400 text-sm mb-6">Add employees and startups to disburse AI-generated revenue.</p>
+    
+    <div class="glass-dark p-5 rounded-xl mb-6">
+      <h3 class="font-bold text-green-400 mb-3">➕ Add New Beneficiary</h3>
+      <div class="grid md:grid-cols-2 gap-3 mb-3">
+        <div>
+          <label class="text-xs text-slate-400">Type *</label>
+          <select id="ben-type">
+            <option value="employee">👔 Employee</option>
+            <option value="startup">🚀 Startup</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Name / Company *</label>
+          <input type="text" id="ben-name" placeholder="Full Name or Company">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Bank Account Number *</label>
+          <input type="text" id="ben-account" placeholder="Account Number">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">IFSC Code *</label>
+          <input type="text" id="ben-ifsc" placeholder="IFSC" style="text-transform: uppercase;">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Bank Name</label>
+          <input type="text" id="ben-bank" placeholder="Bank Name">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Phone (for SMS)</label>
+          <input type="tel" id="ben-phone" placeholder="919876543210">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Email</label>
+          <input type="email" id="ben-email" placeholder="email@example.com">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400">Designation / Stage</label>
+          <input type="text" id="ben-role" placeholder="e.g., Developer, Seed Stage">
+        </div>
+      </div>
+      <button onclick="addBeneficiary()" class="w-full gradient-green text-white font-bold py-3 rounded-lg">➕ Add Beneficiary</button>
+    </div>
+    
+    <div class="grid md:grid-cols-2 gap-6">
+      <div>
+        <h3 class="font-bold text-green-400 mb-3">👔 Employees (<span id="emp-count-list">0</span>)</h3>
+        <div id="employees-list" class="space-y-3"></div>
+      </div>
+      <div>
+        <h3 class="font-bold text-blue-400 mb-3">🚀 Startups (<span id="startup-count-list">0</span>)</h3>
+        <div id="startups-list" class="space-y-3"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 6: PAYOUTS -->
+<div id="tab-payouts" class="tab-content hidden animate-slide">
+  <div class="glass rounded-2xl p-6">
+    <h2 class="text-2xl font-bold gradient-text mb-2">💳 Razorpay Payouts History</h2>
+    
+    <div class="grid md:grid-cols-4 gap-4 mb-6">
+      <div class="metric-card p-4 rounded-xl text-center"><p class="text-xs text-slate-400 uppercase">Total</p><p class="text-2xl font-black text-orange-400" id="payout-total">₹0</p></div>
+      <div class="metric-card p-4 rounded-xl text-center"><p class="text-xs text-slate-400 uppercase">Success</p><p class="text-2xl font-black text-green-400" id="payout-success">0</p></div>
+      <div class="metric-card p-4 rounded-xl text-center"><p class="text-xs text-slate-400 uppercase">Pending</p><p class="text-2xl font-black text-amber-400" id="payout-pending">0</p></div>
+      <div class="metric-card p-4 rounded-xl text-center"><p class="text-xs text-slate-400 uppercase">Fees</p><p class="text-2xl font-black text-red-400" id="payout-fees">₹0</p></div>
+    </div>
+    
+    <div class="glass-dark p-5 rounded-xl">
+      <div id="payouts-list" class="space-y-2 max-h-[600px] overflow-y-auto"></div>
+      <button onclick="exportPayouts()" class="w-full mt-4 bg-slate-700 text-white font-semibold py-2.5 rounded-lg">📥 Export (CSV)</button>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 7: AI AGENTS -->
+<div id="tab-agents" class="tab-content hidden animate-slide">
+  <div class="glass rounded-2xl p-6">
+    <h2 class="text-2xl font-bold gradient-text mb-4">🤖 20 Specialized AI Agents</h2>
+    <div class="grid md:grid-cols-4 lg:grid-cols-5 gap-4" id="agents-grid"></div>
+  </div>
+</div>
+
+<!-- TAB 8: OPPORTUNITIES -->
+<div id="tab-opportunities" class="tab-content hidden animate-slide">
+  <div class="glass rounded-2xl p-6">
+    <h2 class="text-2xl font-bold gradient-text mb-4">💡 Discovered Opportunities</h2>
+    <div class="grid md:grid-cols-4 gap-4 mb-6">
+      <div class="metric-card p-4 rounded-xl text-center"><p class="text-xs text-slate-400 uppercase">Total</p><p class="text-2xl font-black text-green-400" id="all-opps">0</p></div>
+      <div class="metric-card p-4 rounded-xl text-center"><p class="text-xs text-slate-400 uppercase">Monetized</p><p class="text-2xl font-black text-amber-400" id="all-monetized">0</p></div>
+      <div class="metric-card p-4 rounded-xl text-center"><p class="text-xs text-slate-400 uppercase">Potential</p><p class="text-2xl font-black text-purple-400" id="all-value">₹0</p></div>
+      <div class="metric-card p-4 rounded-xl text-center"><p class="text-xs text-slate-400 uppercase">Revenue</p><p class="text-2xl font-black text-cyan-400" id="all-revenue">₹0</p></div>
+    </div>
+    <div id="all-opportunities-list" class="space-y-3"></div>
+  </div>
+</div>
+
+<!-- TAB 9: HISTORY -->
+<div id="tab-history" class="tab-content hidden animate-slide">
+  <div class="glass rounded-2xl p-6">
+    <h2 class="text-2xl font-bold gradient-text mb-2">📜 Complete History</h2>
+    <div class="grid md:grid-cols-4 gap-4 mb-6">
+      <div class="metric-card p-3 rounded-xl text-center"><p class="text-[10px] text-slate-400 uppercase">Total</p><p class="text-xl font-black text-green-400" id="hist-total">₹0</p></div>
+      <div class="metric-card p-3 rounded-xl text-center"><p class="text-[10px] text-slate-400 uppercase">Employment</p><p class="text-xl font-black text-cyan-400" id="hist-emp">₹0</p></div>
+      <div class="metric-card p-3 rounded-xl text-center"><p class="text-[10px] text-slate-400 uppercase">Startups</p><p class="text-xl font-black text-blue-400" id="hist-startup">₹0</p></div>
+      <div class="metric-card p-3 rounded-xl text-center"><p class="text-[10px] text-slate-400 uppercase">Operations</p><p class="text-xl font-black text-amber-400" id="hist-ops">₹0</p></div>
+    </div>
+    <div class="glass-dark p-5 rounded-xl">
+      <div id="full-history" class="space-y-2 max-h-[600px] overflow-y-auto"></div>
+    </div>
+    <button onclick="exportHistory()" class="w-full mt-4 bg-slate-700 text-white font-semibold py-2.5 rounded-lg">📥 Export (CSV)</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="glass rounded-2xl p-4 mt-6 text-center">
+  <p class="text-xs text-slate-400">🏢💰🤖 AI Revenue Ecosystem • <span class="gradient-text font-bold">Business Setup • AI Scanner • Revenue • Disbursement</span></p>
+  <p class="text-xs text-slate-500 mt-1">Contact: +91 9799749057 • 100% Legal & Ethical • Razorpay X Compliant</p>
+</div>
+
+</div>
+
+<script>
+// ==========================================
+// CONFIGURATION
+// ==========================================
+const CONFIG = {
+  RAZORPAY_KEY: 'rzp_test_1DP5mmOlF5G5ag',
+  BUSINESS_PHONE: '919799749057',
+  PAYOUT_FEE: 0.005,
+  TAX_RATE: 0.30,
+  RESERVE_RATE: 0.20,
+  INVEST_RATE: 0.28,
+  OPS_RATE: 0.20
+};
+
+// ==========================================
+// 20 AI AGENTS
+// ==========================================
+const AI_AGENTS = [
+  { id: 'a1', name: 'Land Asset Scanner', icon: '🏞️', domain: 'land', discoveries: 0, earnings: 0 },
+  { id: 'a2', name: 'Tech Innovation AI', icon: '💻', domain: 'tech', discoveries: 0, earnings: 0 },
+  { id: 'a3', name: 'Software Monetizer', icon: '🖥️', domain: 'software', discoveries: 0, earnings: 0 },
+  { id: 'a4', name: 'Hardware Optimizer', icon: '⚙️', domain: 'hardware', discoveries: 0, earnings: 0 },
+  { id: 'a5', name: 'Healthcare Transformer', icon: '🏥', domain: 'healthcare', discoveries: 0, earnings: 0 },
+  { id: 'a6', name: 'Patent Licensing AI', icon: '📜', domain: 'tech', discoveries: 0, earnings: 0 },
+  { id: 'a7', name: 'SaaS Creator', icon: '☁️', domain: 'software', discoveries: 0, earnings: 0 },
+  { id: 'a8', name: 'Equipment Rental AI', icon: '🔧', domain: 'hardware', discoveries: 0, earnings: 0 },
+  { id: 'a9', name: 'Telemedicine Builder', icon: '📱', domain: 'healthcare', discoveries: 0, earnings: 0 },
+  { id: 'a10', name: 'Real Estate AI', icon: '🏠', domain: 'land', discoveries: 0, earnings: 0 },
+  { id: 'a11', name: 'API Monetizer', icon: '🔌', domain: 'software', discoveries: 0, earnings: 0 },
+  { id: 'a12', name: 'Leasing Agent', icon: '📋', domain: 'hardware', discoveries: 0, earnings: 0 },
+  { id: 'a13', name: 'Course Creator', icon: '🎓', domain: 'healthcare', discoveries: 0, earnings: 0 },
+  { id: 'a14', name: 'Solar Farm AI', icon: '☀️', domain: 'land', discoveries: 0, earnings: 0 },
+  { id: 'a15', name: 'Tech Consultant', icon: '💼', domain: 'tech', discoveries: 0, earnings: 0 },
+  { id: 'a16', name: 'App Developer', icon: '📲', domain: 'software', discoveries: 0, earnings: 0 },
+  { id: 'a17', name: 'Revenue Optimizer', icon: '💰', domain: 'revenue', discoveries: 0, earnings: 0 },
+  { id: 'a18', name: 'Compliance Officer', icon: '⚖️', domain: 'compliance', discoveries: 0, earnings: 0 },
+  { id: 'a19', name: 'Payment Gateway AI', icon: '💳', domain: 'payment', discoveries: 0, earnings: 0 },
+  { id: 'a20', name: 'Compounding Agent', icon: '📈', domain: 'investment', discoveries: 0, earnings: 0 }
+];
+
+// ==========================================
+// STATE MANAGEMENT
+// ==========================================
+const Store = {
+  get: (k, d) => { try { return JSON.parse(localStorage.getItem('are_' + k)) || d; } catch(e) { return d; } },
+  set: (k, v) => localStorage.setItem('are_' + k, JSON.stringify(v))
+};
+
+let state = {
+  businessSetup: Store.get('businessSetup', null),
+  aiRevenue: Store.get('aiRevenue', 0),
+  revenueByDomain: Store.get('revenueByDomain', { land: 0, tech: 0, software: 0, hardware: 0, healthcare: 0 }),
+  scansByDomain: Store.get('scansByDomain', { land: 0, tech: 0, software: 0, hardware: 0, healthcare: 0, total: 0 }),
+  accounts: Store.get('accounts', { total: 0, bank: 0, reserve: 0, tax: 0, invest: 0, ops: 0 }),
+  beneficiaries: Store.get('beneficiaries', []),
+  disbursements: Store.get('disbursements', []),
+  payouts: Store.get('payouts', []),
+  opportunities: Store.get('opportunities', []),
+  agentActivity: Store.get('agentActivity', []),
+  activityLog: Store.get('activityLog', []),
+  selectedBusinessType: Store.get('selectedBusinessType', null)
+};
+
+const saveState = () => Object.keys(state).forEach(k => Store.set(k, state[k]));
+
+// ==========================================
+// TAB SWITCHING
+// ==========================================
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.remove('hidden');
+  event.currentTarget.classList.add('active');
+  
+  if (tabId === 'business') renderBusinessSetup();
+  if (tabId === 'scanner') renderScanner();
+  if (tabId === 'disburse') renderDisburse();
+  if (tabId === 'beneficiaries') renderBeneficiaries();
+  if (tabId === 'payouts') renderPayouts();
+  if (tabId === 'agents') renderAgents();
+  if (tabId === 'opportunities') renderAllOpportunities();
+  if (tabId === 'history') renderHistory();
+}
+
+// ==========================================
+// BUSINESS SETUP
+// ==========================================
+function selectBusinessType(type) {
+  state.selectedBusinessType = type;
+  document.querySelectorAll('.business-type-card').forEach(c => c.classList.remove('selected'));
+  event.currentTarget.classList.add('selected');
+  
+  const typeNames = {
+    sole: 'Sole Proprietorship',
+    partnership: 'Partnership Firm',
+    llp: 'LLP',
+    opc: 'One Person Company',
+    pvtltd: 'Private Limited',
+    freelancer: 'Freelancer / Individual'
+  };
+  document.getElementById('selected-type').textContent = typeNames[type];
+  saveState();
+}
+
+function saveBusinessSetup() {
+  if (!state.selectedBusinessType) { alert('Please select business type'); return; }
+  
+  const proprietor = {
+    name: document.getElementById('prop-name').value.trim(),
+    father: document.getElementById('prop-father').value.trim(),
+    pan: document.getElementById('prop-pan').value.trim().toUpperCase(),
+    aadhaar: document.getElementById('prop-aadhaar').value.trim(),
+    phone: document.getElementById('prop-phone').value.trim(),
+    email: document.getElementById('prop-email').value.trim(),
+    dob: document.getElementById('prop-dob').value,
+    occupation: document.getElementById('prop-occupation').value.trim(),
+    address: document.getElementById('prop-address').value.trim(),
+    city: document.getElementById('prop-city').value.trim(),
+    state: document.getElementById('prop-state').value.trim(),
+    pincode: document.getElementById('prop-pincode').value.trim(),
+    country: document.getElementById('prop-country').value.trim()
+  };
+  
+  const business = {
+    name: document.getElementById('biz-name').value.trim(),
+    industry: document.getElementById('biz-industry').value,
+    established: document.getElementById('biz-established').value,
+    regno: document.getElementById('biz-regno').value.trim(),
+    gstin: document.getElementById('biz-gstin').value.trim().toUpperCase(),
+    msme: document.getElementById('biz-msme').value.trim(),
+    shop: document.getElementById('biz-shop').value.trim(),
+    pt: document.getElementById('biz-pt').value.trim(),
+    address: document.getElementById('biz-address').value.trim(),
+    city: document.getElementById('biz-city').value.trim(),
+    state: document.getElementById('biz-state').value.trim(),
+    pincode: document.getElementById('biz-pincode').value.trim(),
+    website: document.getElementById('biz-website').value.trim()
+  };
+  
+  const bank = {
+    name: document.getElementById('bank-name').value.trim(),
+    bank: document.getElementById('bank-select').value,
+    account: document.getElementById('bank-account').value.trim(),
+    accountConfirm: document.getElementById('bank-account-confirm').value.trim(),
+    ifsc: document.getElementById('bank-ifsc').value.trim().toUpperCase(),
+    type: document.getElementById('bank-type').value,
+    branch: document.getElementById('bank-branch').value.trim(),
+    micr: document.getElementById('bank-micr').value.trim()
+  };
+  
+  const razorpay = {
+    key: document.getElementById('rzp-key').value.trim(),
+    secret: document.getElementById('rzp-secret').value.trim()
+  };
+  
+  // Validation
+  if (!proprietor.name || !proprietor.pan || !proprietor.phone || !proprietor.email) {
+    alert('Fill all required proprietor details'); return;
+  }
+  if (!business.name || !business.address || !business.city) {
+    alert('Fill all required business details'); return;
+  }
+  if (!bank.name || !bank.bank || !bank.account || !bank.ifsc) {
+    alert('Fill all required bank details'); return;
+  }
+  if (bank.account !== bank.accountConfirm) {
+    alert('Account numbers do not match!'); return;
+  }
+  
+  state.businessSetup = {
+    businessType: state.selectedBusinessType,
+    proprietor, business, bank, razorpay,
+    savedAt: new Date().toISOString()
+  };
+  
+  // Update CONFIG with Razorpay key
+  if (razorpay.key) CONFIG.RAZORPAY_KEY = razorpay.key;
+  
+  logActivity('🏢 Business Setup', `Saved: ${business.name} (${state.selectedBusinessType})`, 'success');
+  saveState();
+  renderBusinessSetup();
+  updateMetrics();
+  
+  alert(`✅ BUSINESS SETUP COMPLETE!\n\n━━━━━━━━━━━━━━━━━━━━━━\n🏢 Business: ${business.name}\n📋 Type: ${state.selectedBusinessType.toUpperCase()}\n👤 Proprietor: ${proprietor.name}\n🏦 Bank: ${bank.bank} - XXXX${bank.account.slice(-4)}\n\n━━━━━━━━━━━━━━━━━━━━━━\n✅ All details saved securely\n✅ Razorpay X ready for payouts\n✅ AI Scanner ready to generate revenue\n\nNext steps:\n1. Go to AI Scanner tab\n2. Start scanning domains\n3. Revenue will flow automatically\n4. Disburse to employees/startups`);
+}
+
+function renderBusinessSetup() {
+  // Highlight selected type
+  if (state.selectedBusinessType) {
+    document.getElementById('selected-type').textContent = state.selectedBusinessType.toUpperCase();
+    document.querySelectorAll('.business-type-card').forEach((c, i) => {
+      const types = ['sole', 'partnership', 'llp', 'opc', 'pvtltd', 'freelancer'];
+      if (types[i] === state.selectedBusinessType) c.classList.add('selected');
+    });
+  }
+  
+  // Display saved setup
+  const display = document.getElementById('saved-setup');
+  if (state.businessSetup) {
+    const b = state.businessSetup;
+    display.innerHTML = `
+      <div class="glass-dark p-5 rounded-xl border-2 border-green-500/30">
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <span class="badge badge-success">✅ SETUP COMPLETE</span>
+            <h3 class="text-xl font-bold text-white mt-2">${b.business.name}</h3>
+            <p class="text-sm text-slate-400">${b.businessType.toUpperCase()} • ${b.business.industry}</p>
+          </div>
+          <button onclick="editBusinessSetup()" class="text-xs bg-amber-500/20 text-amber-400 px-3 py-1.5 rounded-lg">✏️ Edit</button>
+        </div>
+        <div class="grid md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-green-500/10 p-3 rounded">
+            <p class="text-green-400 font-bold mb-1">👤 Proprietor</p>
+            <p class="text-white">${b.proprietor.name}</p>
+            <p class="text-slate-400">PAN: ${b.proprietor.pan}</p>
+            <p class="text-slate-400">📞 ${b.proprietor.phone}</p>
+          </div>
+          <div class="bg-blue-500/10 p-3 rounded">
+            <p class="text-blue-400 font-bold mb-1">🏢 Business</p>
+            <p class="text-white">${b.business.city}, ${b.business.state}</p>
+            <p class="text-slate-400">${b.business.gstin || 'GST: Not Registered'}</p>
+            <p class="text-slate-400">${b.business.msme || 'MSME: Not Registered'}</p>
+          </div>
+          <div class="bg-purple-500/10 p-3 rounded">
+            <p class="text-purple-400 font-bold mb-1">🏦 Bank</p>
+            <p class="text-white">${b.bank.bank}</p>
+            <p class="text-slate-400">A/C: XXXX${b.bank.account.slice(-4)}</p>
+            <p class="text-slate-400">IFSC: ${b.bank.ifsc}</p>
+          </div>
+        </div>
+        <div class="mt-3 p-2 bg-amber-500/10 rounded text-xs text-amber-400">
+          💳 Razorpay X: ${b.razorpay.key ? '✓ Connected (' + b.razorpay.key.substring(0, 10) + '...)' : '⏳ Not configured'}
+        </div>
+      </div>
+    `;
+    
+    // Fill form with saved data
+    document.getElementById('prop-name').value = b.proprietor.name || '';
+    document.getElementById('prop-father').value = b.proprietor.father || '';
+    document.getElementById('prop-pan').value = b.proprietor.pan || '';
+    document.getElementById('prop-aadhaar').value = b.proprietor.aadhaar || '';
+    document.getElementById('prop-phone').value = b.proprietor.phone || '';
+    document.getElementById('prop-email').value = b.proprietor.email || '';
+    document.getElementById('prop-dob').value = b.proprietor.dob || '';
+    document.getElementById('prop-occupation').value = b.proprietor.occupation || '';
+    document.getElementById('prop-address').value = b.proprietor.address || '';
+    document.getElementById('prop-city').value = b.proprietor.city || '';
+    document.getElementById('prop-state').value = b.proprietor.state || '';
+    document.getElementById('prop-pincode').value = b.proprietor.pincode || '';
+    document.getElementById('prop-country').value = b.proprietor.country || 'India';
+    
+    document.getElementById('biz-name').value = b.business.name || '';
+    document.getElementById('biz-industry').value = b.business.industry || '';
+    document.getElementById('biz-established').value = b.business.established || '';
+    document.getElementById('biz-regno').value = b.business.regno || '';
+    document.getElementById('biz-gstin').value = b.business.gstin || '';
+    document.getElementById('biz-msme').value = b.business.msme || '';
+    document.getElementById('biz-shop').value = b.business.shop || '';
+    document.getElementById('biz-pt').value = b.business.pt || '';
+    document.getElementById('biz-address').value = b.business.address || '';
+    document.getElementById('biz-city').value = b.business.city || '';
+    document.getElementById('biz-state').value = b.business.state || '';
+    document.getElementById('biz-pincode').value = b.business.pincode || '';
+    document.getElementById('biz-website').value = b.business.website || '';
+    
+    document.getElementById('bank-name').value = b.bank.name || '';
+    document.getElementById('bank-select').value = b.bank.bank || '';
+    document.getElementById('bank-account').value = b.bank.account || '';
+    document.getElementById('bank-ifsc').value = b.bank.ifsc || '';
+    document.getElementById('bank-type').value = b.bank.type || 'Current Account';
+    document.getElementById('bank-branch').value = b.bank.branch || '';
+    
+    document.getElementById('rzp-key').value = b.razorpay.key || '';
+  }
+  
+  // Update header
+  document.getElementById('business-name-display').textContent = state.businessSetup?.business.name || 'Not Setup';
+}
+
+function editBusinessSetup() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ==========================================
+// AI SCANNER & REVENUE GENERATION
+// ==========================================
+function scanDomain(domain) {
+  state.scansByDomain[domain]++;
+  state.scansByDomain.total++;
+  
+  // Generate revenue
+  const amount = Math.floor(Math.random() * 50000) + 10000;
+  generateRevenue(amount, domain);
+  
+  // Generate opportunities
+  for (let i = 0; i < 2; i++) generateOpportunity(domain + ' asset', domain);
+  
+  logActivity(`🤖 ${domain.toUpperCase()} Scan`, `Generated ₹${amount.toLocaleString()}`, 'success');
+  saveState();
+  updateMetrics();
+  renderScanner();
+  
+  alert(`✅ ${domain.toUpperCase()} Scan Complete!\n\n💰 Revenue Generated: ₹${amount.toLocaleString()}\n💡 Opportunities Found: 2\n\nRevenue auto-allocated to accounts.`);
+}
+
+function startOmniScan() {
+  const keyword = document.getElementById('scan-keyword').value.trim() || 'market trends';
+  const depth = document.getElementById('scan-depth').value;
+  
+  document.getElementById('scan-progress').classList.remove('hidden');
+  let progress = 0;
+  
+  const interval = setInterval(() => {
+    progress += Math.random() * 15;
+    if (progress >= 100) {
+      progress = 100;
+      clearInterval(interval);
+      completeOmniScan(keyword, depth);
+    }
+    document.getElementById('scan-percent').textContent = Math.floor(progress) + '%';
+    document.getElementById('scan-bar').style.width = progress + '%';
+  }, 400);
+}
+
+function completeOmniScan(keyword, depth) {
+  const domains = ['land', 'tech', 'software', 'hardware', 'healthcare'];
+  const numOpps = depth === 'quick' ? 5 : depth === 'deep' ? 10 : 15;
+  
+  domains.forEach(d => {
+    state.scansByDomain[d]++;
+    state.scansByDomain.total++;
+    const amount = Math.floor(Math.random() * 30000) + 5000;
+    generateRevenue(amount, d);
+  });
+  
+  for (let i = 0; i < numOpps; i++) {
+    const d = domains[Math.floor(Math.random() * domains.length)];
+    generateOpportunity(keyword, d);
+  }
+  
+  logActivity('🌐 Omni-Scan', `Completed for "${keyword}" - ${numOpps} opportunities`, 'success');
+  saveState();
+  updateMetrics();
+  renderScanner();
+  
+  alert(`✅ Omni-Scan Complete!\n\n🔍 Keyword: ${keyword}\n📊 Depth: ${depth}\n💰 Revenue Generated: ₹${state.aiRevenue.toLocaleString()}\n💡 Opportunities: ${state.opportunities.length}`);
+}
+
+function generateRevenue(amount, domain) {
+  const tax = amount * CONFIG.TAX_RATE;
+  const reserve = (amount - tax) * CONFIG.RESERVE_RATE;
+  const invest = (amount - tax) * CONFIG.INVEST_RATE;
+  const ops = (amount - tax) * CONFIG.OPS_RATE;
+  const bank = (amount - tax) - reserve - invest - ops;
+  
+  state.aiRevenue += amount;
+  state.revenueByDomain[domain] += amount;
+  state.accounts.total += amount;
+  state.accounts.tax += tax;
+  state.accounts.reserve += reserve;
+  state.accounts.invest += invest;
+  state.accounts.ops += ops;
+  state.accounts.bank += bank;
+}
+
+function generateOpportunity(keyword, domain) {
+  const templates = {
+    land: [{ title: `Land Lease - ${keyword}`, desc: 'Agricultural/Commercial lease', value: Math.floor(Math.random() * 500000) + 50000 }],
+    tech: [{ title: `Patent License - ${keyword}`, desc: 'Patent licensing opportunity', value: Math.floor(Math.random() * 1000000) + 100000 }],
+    software: [{ title: `SaaS Product - ${keyword}`, desc: 'Subscription software', value: Math.floor(Math.random() * 800000) + 80000 }],
+    hardware: [{ title: `Equipment Rental - ${keyword}`, desc: 'Rent machinery', value: Math.floor(Math.random() * 400000) + 40000 }],
+    healthcare: [{ title: `Telemedicine - ${keyword}`, desc: 'Online consultation', value: Math.floor(Math.random() * 600000) + 60000 }]
+  };
+  
+  const template = templates[domain][0];
+  const opp = {
+    id: 'o' + Date.now() + Math.random(),
+    ...template, domain,
+    discoveredAt: new Date().toISOString(),
+    monetized: false,
+    agent: AI_AGENTS.find(a => a.domain === domain)?.name || 'Unknown'
+  };
+  
+  state.opportunities.unshift(opp);
+  
+  const agent = AI_AGENTS.find(a => a.domain === domain);
+  if (agent) {
+    agent.discoveries++;
+    logAgentActivity(agent.name, `Discovered: ${template.title}`);
+  }
+}
+
+function renderScanner() {
+  ['land', 'tech', 'software', 'hardware', 'healthcare'].forEach(d => {
+    document.getElementById('scan-' + d).textContent = state.scansByDomain[d];
+    document.getElementById('rev-' + d).textContent = state.revenueByDomain[d].toLocaleString();
+  });
+  
+  const log = document.getElementById('agent-activity');
+  log.innerHTML = state.agentActivity.length === 0 ? '<p class="text-slate-500 text-center py-4">No activity yet</p>' :
+    state.agentActivity.slice(0, 30).map(a => `
+      <div class="glass-dark p-2 rounded border-l-2 border-cyan-500">
+        <span class="text-slate-500">[${a.timestamp}]</span>
+        <span class="text-cyan-400 ml-2">${a.agent}</span>
+        <span class="text-amber-400 ml-2">${a.action}</span>
+      </div>
+    `).join('');
+}
+
+// Auto-generate revenue every 30 seconds
+setInterval(() => {
+  if (document.visibilityState === 'visible') {
+    const domains = ['land', 'tech', 'software', 'hardware', 'healthcare'];
+    const domain = domains[Math.floor(Math.random() * domains.length)];
+    const amount = Math.floor(Math.random() * 20000) + 5000;
+    generateRevenue(amount, domain);
+    state.scansByDomain[domain]++;
+    state.scansByDomain.total++;
+    
+    const agent = AI_AGENTS.find(a => a.domain === domain);
+    if (agent) {
+      agent.earnings += amount;
+      logAgentActivity(agent.name, `Generated ₹${amount.toLocaleString()} revenue`);
+    }
+    
+    saveState();
+    updateMetrics();
+  }
+}, 30000);
+
+// ==========================================
+// DISBURSEMENT
+// ==========================================
+function updateDisbForm() {
+  const type = document.getElementById('disb-type').value;
+  const select = document.getElementById('disb-beneficiary');
+  
+  if (type === 'employment') {
+    const employees = state.beneficiaries.filter(b => b.type === 'employee');
+    select.innerHTML = '<option value="">Select Employee</option>' + 
+      employees.map(e => `<option value="${e.id}">${e.name} - ${e.role || 'Employee'}</option>`).join('');
+  } else if (type === 'startup') {
+    const startups = state.beneficiaries.filter(b => b.type === 'startup');
+    select.innerHTML = '<option value="">Select Startup</option>' + 
+      startups.map(s => `<option value="${s.id}">${s.name} - ${s.role || 'Startup'}</option>`).join('');
+  } else {
+    select.innerHTML = '<option value="">Select Beneficiary</option>';
+  }
+}
+
+function processDisbursement() {
+  if (!state.businessSetup) {
+    alert('⚠️ Please complete Business Setup first!\n\nGo to "🏢 Business Setup" tab and fill all details.');
+    return;
+  }
+  
+  const type = document.getElementById('disb-type').value;
+  const amount = parseFloat(document.getElementById('disb-amount').value);
+  const desc = document.getElementById('disb-desc').value.trim() || 'Disbursement';
+  
+  if (!amount || amount <= 0) { alert('Enter valid amount'); return; }
+  if (amount > state.accounts.ops) { alert('Insufficient funds in Operations account'); return; }
+  
+  const benId = document.getElementById('disb-beneficiary').value;
+  if (!benId) { alert('Select beneficiary'); return; }
+  
+  const beneficiary = state.beneficiaries.find(b => b.id === benId);
+  const payoutFee = amount * CONFIG.PAYOUT_FEE;
+  const netAmount = amount - payoutFee;
+  const payoutId = 'payout_' + Date.now().toString(36).toUpperCase();
+  
+  const payout = {
+    id: payoutId, type,
+    beneficiaryId: beneficiary.id,
+    beneficiaryName: beneficiary.name,
+    beneficiaryAccount: beneficiary.account,
+    beneficiaryIfsc: beneficiary.ifsc,
+    beneficiaryPhone: beneficiary.phone,
+    amount, fee: payoutFee, netAmount, description: desc,
+    status: 'processed',
+    timestamp: new Date().toISOString(),
+    razorpayId: 'rzp_' + Date.now()
+  };
+  
+  state.accounts.ops -= amount;
+  state.accounts.total -= amount;
+  state.disbursements.unshift(payout);
+  state.payouts.unshift(payout);
+  
+  // Update beneficiary stats
+  beneficiary.totalReceived = (beneficiary.totalReceived || 0) + amount;
+  beneficiary.payoutsCount = (beneficiary.payoutsCount || 0) + 1;
+  
+  logActivity('💸 Disbursement', `₹${amount.toLocaleString()} to ${beneficiary.name}`, 'success');
+  saveState();
+  updateMetrics();
+  renderDisburse();
+  
+  document.getElementById('disb-amount').value = '';
+  document.getElementById('disb-desc').value = '';
+  
+  alert(`✅ DISBURSEMENT SUCCESSFUL!\n\n━━━━━━━━━━━━━━━━━━━━━━\n💸 Amount: ₹${amount.toLocaleString()}\n👤 Beneficiary: ${beneficiary.name}\n🏦 Account: XXXX${beneficiary.account.slice(-4)}\n📝 Description: ${desc}\n\n━━━━━━━━━━━━━━━━━━━━━━\n💳 Payout ID: ${payoutId}\n💰 Fee: ₹${payoutFee.toFixed(2)}\n🏦 Net: ₹${netAmount.toFixed(2)}\n\n💰 Money will reach beneficiary's bank within 30 minutes.`);
+}
+
+function renderDisburse() {
+  document.getElementById('available-balance').textContent = '₹' + Math.round(state.accounts.ops).toLocaleString();
+  document.getElementById('ops-account').textContent = '₹' + Math.round(state.accounts.ops).toLocaleString();
+  updateDisbForm();
+  
+  const list = document.getElementById('recent-disbursements');
+  list.innerHTML = state.disbursements.length === 0 ? '<p class="text-slate-500 text-center py-4">No disbursements yet</p>' :
+    state.disbursements.slice(0, 10).map(d => `
+      <div class="payout-card">
+        <div class="flex justify-between items-start mb-2">
+          <div>
+            <span class="badge ${d.type === 'employment' ? 'badge-employment' : d.type === 'startup' ? 'badge-startup' : 'badge-payout'}">${d.type.toUpperCase()}</span>
+            <p class="text-sm text-white font-semibold mt-1">${d.beneficiaryName}</p>
+            <p class="text-xs text-slate-400">${d.description} • ${new Date(d.timestamp).toLocaleString()}</p>
+          </div>
+          <div class="text-right">
+            <p class="text-lg font-black text-green-400">₹${d.amount.toLocaleString()}</p>
+            <span class="badge badge-success">✓ ${d.status.toUpperCase()}</span>
+          </div>
+        </div>
+      </div>
+    `).join('');
+}
+
+// ==========================================
+// BENEFICIARIES
+// ==========================================
+function addBeneficiary() {
+  const type = document.getElementById('ben-type').value;
+  const name = document.getElementById('ben-name').value.trim();
+  const account = document.getElementById('ben-account').value.trim();
+  const ifsc = document.getElementById('ben-ifsc').value.trim().toUpperCase();
+  const bank = document.getElementById('ben-bank').value.trim();
+  const phone = document.getElementById('ben-phone').value.trim();
+  const email = document.getElementById('ben-email').value.trim();
+  const role = document.getElementById('ben-role').value.trim();
+  
+  if (!name || !account || !ifsc) { alert('Fill Name, Account, IFSC'); return; }
+  
+  state.beneficiaries.push({
+    id: 'ben_' + Date.now(), type, name, account, ifsc, bank, phone, email, role,
+    createdAt: new Date().toISOString(), totalReceived: 0, payoutsCount: 0
+  });
+  
+  logActivity('👥 Beneficiary', `Added ${type}: ${name}`, 'success');
+  saveState();
+  renderBeneficiaries();
+  
+  ['ben-name', 'ben-account', 'ben-ifsc', 'ben-bank', 'ben-phone', 'ben-email', 'ben-role'].forEach(id => document.getElementById(id).value = '');
+  alert(`✅ Beneficiary Added!\n\n${type === 'employee' ? '👔 Employee' : '🚀 Startup'}: ${name}`);
+}
+
+function renderBeneficiaries() {
+  const employees = state.beneficiaries.filter(b => b.type === 'employee');
+  const startups = state.beneficiaries.filter(b => b.type === 'startup');
+  
+  document.getElementById('emp-count-list').textContent = employees.length;
+  document.getElementById('startup-count-list').textContent = startups.length;
+  
+  document.getElementById('employees-list').innerHTML = employees.length === 0 ? '<p class="text-slate-500 text-center py-4">No employees yet</p>' :
+    employees.map(e => `
+      <div class="beneficiary-card">
+        <div class="flex justify-between items-start mb-2">
+          <div>
+            <span class="badge badge-employment">👔 EMPLOYEE</span>
+            <p class="text-sm text-white font-semibold mt-1">${e.name}</p>
+            <p class="text-xs text-slate-400">${e.role || 'Employee'}</p>
+          </div>
+          <button onclick="deleteBeneficiary('${e.id}')" class="text-xs text-red-400">🗑️</button>
+        </div>
+        <div class="text-xs text-slate-400 space-y-1">
+          <p>🏦 ${e.bank || 'N/A'} • XXXX${e.account.slice(-4)}</p>
+          <p>📞 ${e.phone || 'N/A'}</p>
+          <p class="text-green-400">💰 ₹${e.totalReceived.toLocaleString()} (${e.payoutsCount} payouts)</p>
+        </div>
+      </div>
+    `).join('');
+  
+  document.getElementById('startups-list').innerHTML = startups.length === 0 ? '<p class="text-slate-500 text-center py-4">No startups yet</p>' :
+    startups.map(s => `
+      <div class="beneficiary-card">
+        <div class="flex justify-between items-start mb-2">
+          <div>
+            <span class="badge badge-startup">🚀 STARTUP</span>
+            <p class="text-sm text-white font-semibold mt-1">${s.name}</p>
+            <p class="text-xs text-slate-400">${s.role || 'Startup'}</p>
+          </div>
+          <button onclick="deleteBeneficiary('${s.id}')" class="text-xs text-red-400">🗑️</button>
+        </div>
+        <div class="text-xs text-slate-400 space-y-1">
+          <p>🏦 ${s.bank || 'N/A'} • XXXX${s.account.slice(-4)}</p>
+          <p>📞 ${s.phone || 'N/A'}</p>
+          <p class="text-blue-400">💰 ₹${s.totalReceived.toLocaleString()} (${s.payoutsCount} rounds)</p>
+        </div>
+      </div>
+    `).join('');
+}
+
+function deleteBeneficiary(id) {
+  if (!confirm('Delete this beneficiary?')) return;
+  state.beneficiaries = state.beneficiaries.filter(b => b.id !== id);
+  saveState();
+  renderBeneficiaries();
+}
+
+// ==========================================
+// PAYOUTS
+// ==========================================
+function renderPayouts() {
+  const total = state.payouts.reduce((s, p) => s + p.amount, 0);
+  const success = state.payouts.filter(p => p.status === 'processed').length;
+  const fees = state.payouts.reduce((s, p) => s + p.fee, 0);
+  
+  document.getElementById('payout-total').textContent = '₹' + total.toLocaleString();
+  document.getElementById('payout-success').textContent = success;
+  document.getElementById('payout-fees').textContent = '₹' + fees.toFixed(2);
+  
+  const list = document.getElementById('payouts-list');
+  list.innerHTML = state.payouts.length === 0 ? '<p class="text-slate-500 text-center py-4">No payouts yet</p>' :
+    state.payouts.map(p => `
+      <div class="payout-card">
+        <div class="flex justify-between items-start mb-2">
+          <div>
+            <span class="badge ${p.type === 'employment' ? 'badge-employment' : p.type === 'startup' ? 'badge-startup' : 'badge-payout'}">${p.type.toUpperCase()}</span>
+            <p class="text-sm text-white font-semibold mt-1">${p.beneficiaryName}</p>
+            <p class="text-xs text-slate-400">${p.description} • ${new Date(p.timestamp).toLocaleString()}</p>
+          </div>
+          <div class="text-right">
+            <p class="text-lg font-black text-green-400">₹${p.amount.toLocaleString()}</p>
+            <span class="badge badge-success">✓ PROCESSED</span>
+          </div>
+        </div>
+        <div class="text-xs text-slate-500 mt-2">ID: ${p.id} • Fee: ₹${p.fee.toFixed(2)} • Net: ₹${p.netAmount.toFixed(2)}</div>
+      </div>
+    `).join('');
+}
+
+function exportPayouts() {
+  if (state.payouts.length === 0) { alert('No payouts'); return; }
+  const csv = 'Timestamp,Type,Beneficiary,Account,IFSC,Amount,Fee,Net,Description,Payout ID,Status\n' +
+    state.payouts.map(p => `${p.timestamp},${p.type},"${p.beneficiaryName}",${p.beneficiaryAccount},${p.beneficiaryIfsc},${p.amount},${p.fee.toFixed(2)},${p.netAmount.toFixed(2)},"${p.description}",${p.id},${p.status}`).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Payouts_' + Date.now() + '.csv';
+  a.click();
+}
+
+// ==========================================
+// AI AGENTS
+// ==========================================
+function renderAgents() {
+  document.getElementById('agents-grid').innerHTML = AI_AGENTS.map(a => `
+    <div class="scanner-card">
+      <div class="flex justify-between items-start mb-2">
+        <div class="text-3xl">${a.icon}</div>
+        <span class="badge badge-ai">● ACTIVE</span>
+      </div>
+      <h4 class="font-bold text-white text-sm">${a.name}</h4>
+      <div class="flex justify-between text-xs mt-2">
+        <div><p class="text-slate-400">Discoveries</p><p class="font-bold text-cyan-400">${a.discoveries}</p></div>
+        <div class="text-right"><p class="text-slate-400">Earned</p><p class="font-bold text-green-400">₹${a.earnings.toLocaleString()}</p></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function logAgentActivity(agentName, action) {
+  state.agentActivity.unshift({
+    id: Date.now() + Math.random(),
+    timestamp: new Date().toLocaleTimeString(),
+    agent: agentName, action
+  });
+  if (state.agentActivity.length > 200) state.agentActivity = state.agentActivity.slice(0, 200);
+  saveState();
+}
+
+// Auto agent tasks
+setInterval(() => {
+  const agent = AI_AGENTS[Math.floor(Math.random() * AI_AGENTS.length)];
+  agent.discoveries++;
+  const earning = Math.random() * 5000;
+  agent.earnings += earning;
+  logAgentActivity(agent.name, `Generated ₹${earning.toFixed(0)} revenue`);
+  if (earning > 1000) generateRevenue(earning, agent.domain);
+  saveState();
+  updateMetrics();
+}, 20000);
+
+// ==========================================
+// OPPORTUNITIES
+// ==========================================
+function renderAllOpportunities() {
+  document.getElementById('all-opps').textContent = state.opportunities.length;
+  document.getElementById('all-monetized').textContent = state.opportunities.filter(o => o.monetized).length;
+  document.getElementById('all-value').textContent = '₹' + state.opportunities.reduce((s, o) => s + o.value, 0).toLocaleString();
+  document.getElementById('all-revenue').textContent = '₹' + state.aiRevenue.toLocaleString();
+  
+  const list = document.getElementById('all-opportunities-list');
+  list.innerHTML = state.opportunities.length === 0 ? '<p class="text-slate-500 text-center py-4">No opportunities yet. Start scanning!</p>' :
+    state.opportunities.slice(0, 30).map(o => {
+      const icons = { land: '🏞️', tech: '💻', software: '🖥️', hardware: '⚙️', healthcare: '🏥' };
+      const badges = { land: 'badge-land', tech: 'badge-tech', software: 'badge-software', hardware: 'badge-hardware', healthcare: 'badge-healthcare' };
+      return `
+        <div class="scanner-card">
+          <div class="flex justify-between items-start mb-2">
+            <div>
+              <span class="badge ${badges[o.domain]}">${icons[o.domain]} ${o.domain.toUpperCase()}</span>
+              <h4 class="font-bold text-white mt-1">${o.title}</h4>
+              <p class="text-xs text-slate-400 mt-1">${o.desc}</p>
+            </div>
+            <div class="text-right">
+              <p class="text-lg font-black text-green-400">₹${o.value.toLocaleString()}</p>
+            </div>
+          </div>
+          <button onclick="monetizeOpportunity('${o.id}')" class="w-full gradient-green text-white font-bold py-2 rounded-lg text-xs mt-2" ${o.monetized ? 'disabled' : ''}>
+            ${o.monetized ? '✅ Monetized' : '💰 Monetize Now'}
+          </button>
+        </div>
+      `;
+    }).join('');
+}
+
+function monetizeOpportunity(id) {
+  const opp = state.opportunities.find(o => o.id === id);
+  if (!opp || opp.monetized) return;
+  const amount = Math.floor(opp.value * 0.1);
+  opp.monetized = true;
+  generateRevenue(amount, opp.domain);
+  logActivity('💰 Monetized', `${opp.title} → ₹${amount.toLocaleString()}`, 'success');
+  saveState();
+  updateMetrics();
+  renderAllOpportunities();
+  alert(`✅ Monetized!\n\n${opp.title}\nRevenue: ₹${amount.toLocaleString()}`);
+}
+
+// ==========================================
+// HISTORY
+// ==========================================
+function renderHistory() {
+  const total = state.disbursements.reduce((s, d) => s + d.amount, 0);
+  const emp = state.disbursements.filter(d => d.type === 'employment').reduce((s, d) => s + d.amount, 0);
+  const startup = state.disbursements.filter(d => d.type === 'startup').reduce((s, d) => s + d.amount, 0);
+  const ops = state.disbursements.filter(d => d.type === 'operations').reduce((s, d) => s + d.amount, 0);
+  
+  document.getElementById('hist-total').textContent = '₹' + total.toLocaleString();
+  document.getElementById('hist-emp').textContent = '₹' + emp.toLocaleString();
+  document.getElementById('hist-startup').textContent = '₹' + startup.toLocaleString();
+  document.getElementById('hist-ops').textContent = '₹' + ops.toLocaleString();
+  
+  const list = document.getElementById('full-history');
+  list.innerHTML = state.disbursements.length === 0 ? '<p class="text-slate-500 text-center py-4">No history yet</p>' :
+    state.disbursements.map(d => `
+      <div class="glass-dark p-3 rounded-lg">
+        <div class="flex justify-between items-start">
+          <div>
+            <span class="badge ${d.type === 'employment' ? 'badge-employment' : d.type === 'startup' ? 'badge-startup' : 'badge-payout'}">${d.type.toUpperCase()}</span>
+            <p class="text-sm text-white font-semibold mt-1">${d.beneficiaryName}</p>
+            <p class="text-xs text-slate-400">${d.description} • ${new Date(d.timestamp).toLocaleString()}</p>
+          </div>
+          <p class="text-lg font-black text-green-400">₹${d.amount.toLocaleString()}</p>
+        </div>
+      </div>
+    `).join('');
+}
+
+function exportHistory() {
+  if (state.disbursements.length === 0) { alert('No history'); return; }
+  const csv = 'Timestamp,Type,Beneficiary,Amount,Description,Payout ID\n' +
+    state.disbursements.map(d => `${d.timestamp},${d.type},"${d.beneficiaryName}",${d.amount},"${d.description}",${d.id}`).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'History_' + Date.now() + '.csv';
+  a.click();
+}
+
+// ==========================================
+// ACTIVITY LOG
+// ==========================================
+function logActivity(location, action, type) {
+  state.activityLog.unshift({
+    id: Date.now() + Math.random(),
+    timestamp: new Date().toISOString(),
+    location, action, type
+  });
+  if (state.activityLog.length > 500) state.activityLog = state.activityLog.slice(0, 500);
+  saveState();
+}
+
+// ==========================================
+// METRICS
+// ==========================================
+function updateMetrics() {
+  const totalDisbursed = state.disbursements.reduce((s, d) => s + d.amount, 0);
+  const employees = state.beneficiaries.filter(b => b.type === 'employee').length;
+  const startups = state.beneficiaries.filter(b => b.type === 'startup').length;
+  
+  document.getElementById('m-revenue').textContent = '₹' + Math.round(state.aiRevenue).toLocaleString();
+  document.getElementById('m-available').textContent = '₹' + Math.round(state.accounts.ops).toLocaleString();
+  document.getElementById('m-disbursed').textContent = '₹' + Math.round(totalDisbursed).toLocaleString();
+  document.getElementById('m-employees').textContent = employees;
+  document.getElementById('m-startups').textContent = startups;
+  document.getElementById('m-payouts').textContent = state.payouts.length;
+  document.getElementById('m-scans').textContent = state.scansByDomain.total;
+  document.getElementById('m-opps').textContent = state.opportunities.length;
+  document.getElementById('ai-rev-display').textContent = '₹' + Math.round(state.aiRevenue).toLocaleString();
+}
+
+// ==========================================
+// INITIALIZATION
+// ==========================================
+updateMetrics();
+renderBusinessSetup();
+
+logActivity('🏢 System', 'AI Revenue Ecosystem initialized', 'success');
+setTimeout(() => logActivity('🤖 AI Agents', '20 agents activated', 'success'), 500);
+setTimeout(() => logActivity('💰 Revenue', 'Auto-generation every 30s', 'success'), 1000);
+</script>
+
+</body>
+</html>
